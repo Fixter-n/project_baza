@@ -1,0 +1,136 @@
+
+*{
+    font-family: Garamond, sans-serif;
+}
+body{
+    background-color: lightgray;
+}
+header{
+    
+    text-align: center;
+    padding: 5px;
+    border-radius: 10px;
+    font-size: large;
+}
+
+select{
+    padding: 4px;
+    border-radius: 4px;
+    font-size: small;
+    background-color: rgb(221, 221, 221); 
+}
+
+
+
+.dodawanie, .filter{
+    background-color: rgb(202, 202, 202);
+    text-align: left;
+    margin: 8px;
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid;
+    box-sizing:border-box;
+    
+    
+}
+#edit{
+    margin: 3px;
+}
+#deleteUser{
+    background-color: rgba(201, 157, 157, 0.651);
+    text-align: center;
+    border-color: red;
+    color: red;
+    padding: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 20px;
+}
+.filterB{
+    background-color: rgba(203, 203, 203, 0.772);
+    text-align: center;
+    padding: 7px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-radius: 20px;
+    border: 1px solid;
+}
+button{
+    background-color: rgba(203, 203, 203, 0.772);
+    text-align: center;
+    padding: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 20px;
+}
+button:hover, #deleteUser:hover{
+    background-color: rgb(168, 172, 176);
+}
+button:active, #deleteUser:active{
+    background-color: rgb(158, 161, 164);
+    padding: 7px;
+    border-radius: 15px;
+}
+form{
+    background-color: rgb(202, 202, 202);
+}
+.fails{
+    color: red;
+    background-color: rgb(202, 202, 202); 
+}
+main{
+    background-color: lightgray;
+    padding: 4px;
+    border-radius: 10px;
+    
+}
+input{
+    padding: 6px;
+    border-radius: 4px;
+    font-size: large;
+    background-color: lightgray;
+    
+}
+.cb{
+   border: 1px solid;
+   border-radius: 10px;
+   padding: 8px; 
+   text-align: center;
+   margin: 2px;
+   background-color: lightgray;
+   
+}
+
+table{
+    margin: 8px;
+    border: 1px solid black;
+    border-radius: 5px;
+    text-align: center;
+    background-color: rgb(227, 226, 226);
+    box-sizing:content-box;
+    width: 100%;
+    font-size: large;
+    
+    
+}
+td{
+    border: 1px solid black;
+    background-color: rgb(222, 221, 221);
+    padding: 2px;
+}
+
+footer{
+    text-align: center;
+    background-color: rgb(205, 205, 205);
+    padding: 1px;
+}
+i{  
+    font-family: 'Courier New', monospace;
+    color: rgb(121, 120, 120);
+    font-size: small;
+}
+
+
+
+
