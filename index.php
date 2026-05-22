@@ -1,7 +1,7 @@
 <?php
-require_once 'service/dbService.php';
-require_once 'service/userService.php';
-require_once 'service/pageService.php';
+require_once __DIR__.'/service/dbService.php';
+require_once __DIR__.'/service/userService.php';
+require_once __DIR__.'/service/pageService.php';
 
 $dbService = new DbService();
 $userService = new UserService();

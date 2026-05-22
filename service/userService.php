@@ -1,5 +1,5 @@
 <?php
-    require_once 'dbService.php';
+    require_once __DIR__.'/dbService.php';
     class UserService{
 
         public $checkFail;

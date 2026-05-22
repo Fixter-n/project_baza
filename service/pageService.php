@@ -1,6 +1,6 @@
 <?php
-require_once 'service/dbService.php';
-require_once 'service/userService.php';
+require_once __DIR__.'/dbService.php';
+require_once __DIR__.'/userService.php';
 
 class PageService{
     private $conn;

@@ -1,5 +1,5 @@
 <?php
-require_once 'service/jsonService.php';
+require_once __DIR__.'/jsonService.php';
 class DbService{
     public $conn;
     private $data;
