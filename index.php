@@ -20,11 +20,12 @@ $userService->addUserRecord();
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Firma szkoleniowa</title>
 <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/logo.png">
     <script defer src="js/scroll.js"></script>
 </head>
 <body>
 <header>
-<h1>Firma szkoleniowa</h1>
+<h1><img src="img/logo.png" height="200px" width="292px"></h1>
 </header>
 <main>
 <section class="dodawanie">

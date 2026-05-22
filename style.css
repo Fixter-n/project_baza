@@ -2,15 +2,16 @@
 *{
     font-family: Garamond, sans-serif;
 }
-body{
-    background-color: lightgray;
+html,section{
+    background-image: url('img/banner.jpg');
 }
 header{
-    
     text-align: center;
-    padding: 5px;
     border-radius: 10px;
     font-size: large;
+}
+h1,h2{
+    margin: auto;
 }
 
 select{
@@ -73,14 +74,14 @@ button:active, #deleteUser:active{
     border-radius: 15px;
 }
 form{
-    background-color: rgb(202, 202, 202);
+    background-color: rgb(202 202 202 / 0);
 }
 .fails{
     color: red;
-    background-color: rgb(202, 202, 202); 
+    background-color: rgb(202 202 202 / 0);
 }
 main{
-    background-color: lightgray;
+    background-color: rgb(211 211 211 / 0.14);
     padding: 4px;
     border-radius: 10px;
     
@@ -89,7 +90,7 @@ input{
     padding: 6px;
     border-radius: 4px;
     font-size: large;
-    background-color: lightgray;
+    background-color: rgb(211 211 211 / 0.21);
     
 }
 .cb{
@@ -107,7 +108,7 @@ table{
     border: 1px solid black;
     border-radius: 5px;
     text-align: center;
-    background-color: rgb(227, 226, 226);
+    background-color: rgb(227 226 226 / 0.62);
     box-sizing:content-box;
     width: 100%;
     font-size: large;
@@ -116,14 +117,15 @@ table{
 }
 td{
     border: 1px solid black;
-    background-color: rgb(222, 221, 221);
+    background-color: rgb(197 195 195 / 0.35);
     padding: 2px;
 }
 
 footer{
     text-align: center;
-    background-color: rgb(205, 205, 205);
+    background-color: rgb(184 184 184 / 0.18);
     padding: 1px;
+    border-radius: 10px;
 }
 i{  
     font-family: 'Courier New', monospace;
