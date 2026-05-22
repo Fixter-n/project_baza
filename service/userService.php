@@ -32,8 +32,7 @@
                         $this->emailsFail = true;
                     }
                     if(!$this->emailsFail){
-                        $sql_add = "INSERT INTO kursanci (imie, nazwisko, email)
-                        VALUES ('$name', '$sname', '$this->email')";
+                        $sql_add = "CALL addUser('$name', '$sname', '$this->email')";
                         mysqli_query($this->conn, $sql_add);
                         header("Location: index.php");
                         exit();
@@ -49,7 +48,7 @@
             if(isset($_POST['dodajZapis'])){
                 $kursant = $_POST['kursant'];
                 $szkolenie = $_POST['szkolenie'];
-                mysqli_query($this->conn, "INSERT INTO zapisy (kursant_id, szkolenie_id) VALUES ($kursant, $szkolenie)");
+                mysqli_query($this->conn, "CALL addUserRecord('$kursant', '$szkolenie')");
                 header("Location: index.php");
                 exit();
             }
@@ -74,8 +73,7 @@
         public function deleteUser(){
             if(isset($_POST["deleteUser"])){
                 $toEdit = $_POST['toEdit'];
-                mysqli_query($this->conn, "DELETE FROM zapisy WHERE kursant_id = $toEdit");
-                mysqli_query($this->conn, "DELETE FROM kursanci WHERE id = $toEdit");
+                mysqli_query($this->conn, "CALL deleteUser($toEdit)");
                 header("Location: index.php");
                 exit();
             }
@@ -105,9 +103,7 @@
                 $name = mysqli_real_escape_string($this->conn, $_POST['eImie']);
                 $sname = mysqli_real_escape_string($this->conn, $_POST['eNazwisko']);
                 $email = mysqli_real_escape_string($this->conn, $_POST['eEmail']);
-                mysqli_query($this->conn, "UPDATE kursanci
-                SET imie = '$name', nazwisko = '$sname', email = '$email'
-                WHERE id = $toEdit");
+                mysqli_query($this->conn, "CALL updateUser('$toEdit', '$name', '$sname', '$email')");
                 header("Location: index.php");
                 exit();
             }

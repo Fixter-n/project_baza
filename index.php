@@ -69,9 +69,10 @@ $userService->addUserRecord();
 </tr>
 <?php
        if (!isset($_POST['acceptFilter'])){
-           $sqlOutput = "SELECT * FROM kursanci ORDER BY nazwisko";
+           $sqlOutput = "CALL genUserList()";
            $result = mysqli_query($conn, $sqlOutput);
            $userService->genList($result);
+           mysqli_next_result($conn);
        }else{
            $pageService->filterGen();
        }
