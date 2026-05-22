@@ -20,6 +20,7 @@ $userService->addUserRecord();
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Firma szkoleniowa</title>
 <link rel="stylesheet" href="style.css">
+    <script defer src="js/scroll.js"></script>
 </head>
 <body>
 <header>
