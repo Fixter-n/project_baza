@@ -11,6 +11,7 @@
         public function __construct(){
             $dbService = new DbService();
             $this->conn = $dbService->conn;
+
         }
 
 
@@ -59,7 +60,7 @@
                 $secureN = htmlspecialchars($n);
                 $secureSn = htmlspecialchars($sn);
                 $secureE = htmlspecialchars($e);
-                return "<tr><td id='edit' colspan='4'>
+                return "<tr><td id='edit' colspan='5'>
                 <input type='hidden' value='$id' name='toEdit'>
                 <input type='text' id='edit' name='eImie' maxlength='40' size='20' placeholder='Wpisz imię' value='$secureN'>
                 <input type='text' id='edit' name='eNazwisko' maxlength='40' size='20' placeholder='Wpisz nazwisko' value='$secureSn'>
@@ -78,23 +79,59 @@
                 exit();
             }
         }
+        public function deleteRecord($deleteRecordId)
+        {
+            if(isset($_POST["delete$deleteRecordId"])){
+                mysqli_query($this->conn, "DELETE FROM zapisy WHERE id=$deleteRecordId");
+                header("Location: index.php");
+                exit();
+            }
+        }
 
 
-        public function genList($result){
+        public function genUserList($result){
+            $userNumber = 0;
             while($row = mysqli_fetch_array($result)){
             $id = $row["id"];
             $name = $row['imie'];
             $sname = $row['nazwisko'];
             $email = $row['email'];
             echo
-            "<form method='post'><tr><td><p><button name='edit$id'>Edytuj</button></p></td>
+            "<form method='post'><tr><td><p><button name='edit$id' value=".++$userNumber.">Edytuj</button></p></td>
+            <td>". $userNumber. "</td>
             <td>". htmlspecialchars($name) . "</td>
             <td>". htmlspecialchars($sname) . "</td>
             <td>". htmlspecialchars($email) . "</td>
             </tr>". $this->editUser($id, "edit$id", $name, $sname, $email). "</form>";
+            mysqli_query($this->conn, "UPDATE kursanci SET numer = $userNumber WHERE id=$id");
             $this->deleteUser();
             $this->acceptEdit();
             }
+        }
+        public function genTrainingList($result)
+        {
+            while($row = mysqli_fetch_array($result)){
+                echo "<tr>
+                <td>". htmlspecialchars($row['nazwa']) ."</td>
+                <td>". htmlspecialchars($row['cena']) ." zł</td>
+                <td>". htmlspecialchars($row['imie']) ." ". htmlspecialchars($row['nazwisko']) ."</td>
+                </tr>";
+            }
+        }
+        public function genRecordList($result)
+        {
+
+            while($row = mysqli_fetch_array($result)){
+                $deleteRecordId = $row['id'];
+
+                echo "<form method='post'><tr><td><p><button name='delete$deleteRecordId' value='$deleteRecordId'>Usuń</button></p></td>
+                <td>(".$row['numer'].") ".htmlspecialchars($row['imie']) ." ". htmlspecialchars($row['nazwisko']) ."</td>
+                <td>". htmlspecialchars($row['nazwa']) ."</td>
+                </tr></form>";
+                $this->deleteRecord($deleteRecordId);
+
+            }
+
         }
 
         public function acceptEdit(){

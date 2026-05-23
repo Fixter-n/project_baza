@@ -64,6 +64,7 @@ $userService->addUserRecord();
 <table>
 <tr>
 <th></th>
+    <th>Nr.</th>
 <th>Imię</th>
 <th>Nazwisko</th>
 <th>Email</th>
@@ -72,7 +73,7 @@ $userService->addUserRecord();
        if (!isset($_POST['acceptFilter'])){
            $sqlOutput = "CALL genUserList()";
            $result = mysqli_query($conn, $sqlOutput);
-           $userService->genList($result);
+           $userService->genUserList($result);
            mysqli_next_result($conn);
        }else{
            $pageService->filterGen();
@@ -92,13 +93,7 @@ $userService->addUserRecord();
        $result = mysqli_query($conn, "SELECT szkolenia.nazwa, szkolenia.cena, trenerzy.imie, trenerzy.nazwisko
        FROM szkolenia
        JOIN trenerzy ON szkolenia.trener_id = trenerzy.id");
-       while($row = mysqli_fetch_array($result)){
-           echo "<tr>
-<td>". htmlspecialchars($row['nazwa']) ."</td>
-<td>". htmlspecialchars($row['cena']) ." zł</td>
-<td>". htmlspecialchars($row['imie']) ." ". htmlspecialchars($row['nazwisko']) ."</td>
-</tr>";
-       }
+       $userService->genTrainingList($result);
        ?>
 </table>
 </section>
@@ -128,21 +123,17 @@ $userService->addUserRecord();
 <h2>Lista zapisów</h2>
 <table>
 <tr>
+    <th></th>
 <th>Kursant</th>
 <th>Szkolenie</th>
 </tr>
 <?php
-       $result = mysqli_query($conn, "SELECT kursanci.imie, kursanci.nazwisko, szkolenia.nazwa
+       $result = mysqli_query($conn, "SELECT zapisy.id, kursanci.numer, kursanci.imie, kursanci.nazwisko, szkolenia.nazwa
        FROM zapisy
        JOIN kursanci ON zapisy.kursant_id = kursanci.id
        JOIN szkolenia ON zapisy.szkolenie_id = szkolenia.id
        ORDER BY kursanci.nazwisko");
-       while($row = mysqli_fetch_array($result)){
-           echo "<tr>
-<td>". htmlspecialchars($row['imie']) ." ". htmlspecialchars($row['nazwisko']) ."</td>
-<td>". htmlspecialchars($row['nazwa']) ."</td>
-</tr>";
-       }
+       $userService->genRecordList($result);
        ?>
 </table>
 </section>

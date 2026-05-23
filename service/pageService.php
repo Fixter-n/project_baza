@@ -16,14 +16,14 @@ class PageService{
         $abc = $_POST['abcFilter'];
         if(isset($_POST['clearFilter'])){
             $result = mysqli_query($this->conn, "SELECT * FROM kursanci ORDER BY nazwisko");
-            $this->userService->genList($result);
+            $this->userService->genUserList($result);
    }else{
        if ($abc == 'Z-a'){
            $result = mysqli_query($this->conn, "SELECT * FROM kursanci ORDER BY imie DESC");
-           $this->userService->genList($result);
+           $this->userService->genUserList($result);
        }else{
            $result = mysqli_query($this->conn, "SELECT * FROM kursanci ORDER BY imie");
-           $this->userService->genList($result);
+           $this->userService->genUserList($result);
        }
    }
 }
