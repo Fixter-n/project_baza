@@ -7,9 +7,6 @@ $dbService = new DbService();
 $userService = new UserService();
 $pageService = new PageService();
 
-$conn = $dbService->conn;
-
-
 $userService->checkUserRecords();
 $userService->addUserRecord();
 ?>
@@ -36,13 +33,8 @@ $userService->addUserRecord();
 <input type="email" name="email" placeholder="Wpisz e-mail">
 <p class="fails">
 <?php
-               if($userService->checkFail){
-                   echo "<b class='fails'>Wypełnij wszystkie pola!</b>";
-               }
-               if($userService->emailsFail){
-                   echo "<b class='fails'>Kursant '$userService->email' już istnieje!</b>";
-               }
-           ?>
+    $userService->validationResult();
+    ?>
 </p>
 <button type="submit" name="dodaj"><b>Dodaj</b></button>
 </form>
@@ -70,14 +62,7 @@ $userService->addUserRecord();
 <th>Email</th>
 </tr>
 <?php
-       if (!isset($_POST['acceptFilter'])){
-           $sqlOutput = "CALL genUserList()";
-           $result = mysqli_query($conn, $sqlOutput);
-           $userService->genUserList($result);
-           mysqli_next_result($conn);
-       }else{
-           $pageService->filterGen();
-       }
+       $pageService->filterList();
        ?>
 </table>
 </section>
@@ -90,10 +75,7 @@ $userService->addUserRecord();
 <th>Trener</th>
 </tr>
 <?php
-       $result = mysqli_query($conn, "SELECT szkolenia.nazwa, szkolenia.cena, trenerzy.imie, trenerzy.nazwisko
-       FROM szkolenia
-       JOIN trenerzy ON szkolenia.trener_id = trenerzy.id");
-       $userService->genTrainingList($result);
+       $userService->genTrainingList();
        ?>
 </table>
 </section>
@@ -102,18 +84,12 @@ $userService->addUserRecord();
 <form method="post">
 <select name="kursant">
 <?php
-           $result = mysqli_query($conn, "SELECT * FROM kursanci ORDER BY numer");
-           while($row = mysqli_fetch_array($result)){
-               echo "<option value='". $row['id'] ."'>(".$row['numer'].") ". htmlspecialchars($row['imie']) ." ". htmlspecialchars($row['nazwisko']) ."</option>";
-           }
+           $userService->selectUser();
            ?>
 </select>
 <select name="szkolenie">
 <?php
-           $result = mysqli_query($conn, "SELECT * FROM szkolenia ORDER BY nazwa");
-           while($row = mysqli_fetch_array($result)){
-               echo "<option value='". $row['id'] ."'>". htmlspecialchars($row['nazwa']) ."</option>";
-           }
+           $userService->selectTraining();
            ?>
 </select>
 <button name="dodajZapis"><b>Zapisz</b></button>
@@ -128,12 +104,7 @@ $userService->addUserRecord();
 <th>Szkolenie</th>
 </tr>
 <?php
-       $result = mysqli_query($conn, "SELECT zapisy.id, kursanci.numer, kursanci.imie, kursanci.nazwisko, szkolenia.nazwa
-       FROM zapisy
-       JOIN kursanci ON zapisy.kursant_id = kursanci.id
-       JOIN szkolenia ON zapisy.szkolenie_id = szkolenia.id
-       ORDER BY kursanci.numer");
-       $userService->genRecordList($result);
+       $userService->genRecordList();
        ?>
 </table>
 </section>
@@ -143,7 +114,7 @@ $userService->addUserRecord();
 <p><i>Wykonał: 4D08</i></p>
 </footer>
 <?php
-mysqli_close($conn);
-?>
+    $dbService->dbClose();
+    ?>
 </body>
 </html>

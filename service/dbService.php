@@ -12,5 +12,8 @@ class DbService{
          die("Error: ". mysqli_connect_error());
         }
     }
+    function dbClose(){
+        mysqli_close($this->conn);
+    }
 }
 ?>

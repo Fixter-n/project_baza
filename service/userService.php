@@ -11,9 +11,7 @@
         public function __construct(){
             $dbService = new DbService();
             $this->conn = $dbService->conn;
-
         }
-
 
         public function checkUserRecords(){
             $this->checkFail = false;
@@ -21,7 +19,6 @@
             $this->deleteUser();
             $this->acceptEdit();
             $this->deleteRecord();
-
 
             if(isset($_POST['dodaj'])){
                 $name = mysqli_real_escape_string($this->conn, $_POST['imie']);
@@ -45,6 +42,14 @@
                 }
             }
 
+        }
+        public function validationResult(){
+            if($this->checkFail){
+                echo "<b class='fails'>Wypełnij wszystkie pola!</b>";
+            }
+            if($this->emailsFail){
+                echo "<b class='fails'>Kursant '$this->email' już istnieje!</b>";
+            }
         }
 
         public function addUserRecord(){
@@ -70,6 +75,21 @@
                 <button id='deleteUser' name='deleteUser'><b>Usuń kursanta</b></button>
                 <button id='edit' name='acceptEdit'>OK</button>
                 </td></tr>";
+            }
+        }
+
+        public function selectUser()
+        {
+            $result = mysqli_query($this->conn, "SELECT * FROM kursanci ORDER BY numer");
+            while($row = mysqli_fetch_array($result)){
+                echo "<option value='". $row['id'] ."'>(".$row['numer'].") ". htmlspecialchars($row['imie']) ." ". htmlspecialchars($row['nazwisko']) ."</option>";
+            }
+        }
+        public function selectTraining()
+        {
+            $result = mysqli_query($this->conn, "SELECT * FROM szkolenia ORDER BY nazwa");
+            while($row = mysqli_fetch_array($result)){
+                echo "<option value='". $row['id'] ."'>". htmlspecialchars($row['nazwa']) ."</option>";
             }
         }
 
@@ -110,8 +130,10 @@
             }
 
         }
-        public function genTrainingList($result)
+        public function genTrainingList()
         {
+            $result = mysqli_query($this->conn, "CALL getTrainingList()");
+            mysqli_next_result($this->conn);
             while($row = mysqli_fetch_array($result)){
                 echo "<tr>
                 <td>". htmlspecialchars($row['nazwa']) ."</td>
@@ -120,9 +142,9 @@
                 </tr>";
             }
         }
-        public function genRecordList($result)
+        public function genRecordList()
         {
-
+            $result = mysqli_query($this->conn, "CALL getRecordList()");
             while($row = mysqli_fetch_array($result)){
                 $deleteRecordId = $row['id'];
                 echo "<form method='post'><tr><td><p><button name='deleteRecord' value='$deleteRecordId'>Usuń</button></p></td>
