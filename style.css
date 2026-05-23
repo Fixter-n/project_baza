@@ -67,6 +67,7 @@ button{
 }
 button:hover, #deleteUser:hover{
     background-color: rgb(168, 172, 176);
+    cursor: pointer;
 }
 button:active, #deleteUser:active{
     background-color: rgb(158, 161, 164);
