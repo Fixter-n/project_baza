@@ -1,5 +1,5 @@
 {
-  "hosting":"localhost",
+  "host":"localhost",
   "user": "root",
   "password":"",
   "baza": "firma_szkoleniowa"

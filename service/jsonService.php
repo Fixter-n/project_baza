@@ -17,7 +17,7 @@ class JsonService{
         Proszę utworzyć plik <em><b>dane.json</b></em> w katalogu <em><b>projekt_baza/config</b></em> oraz wkleić ten standardowy schemat:<br><br>
         <em>
         {<br>
-        \"hosting\":\"localhost\",<br>
+        \"host\":\"localhost\",<br>
         \"user\": \"root\",<br>
         \"password\":\"\",<br>
         \"baza\": \"firma_szkoleniowa\"<br>

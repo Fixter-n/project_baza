@@ -7,7 +7,7 @@ class DbService{
     public function __construct(){
         $jsonService = new JsonService();
         $this->data = $jsonService->data;
-        $this->conn = mysqli_connect($this->data['hosting'],$this->data['user'],$this->data['password'],$this->data['baza']);
+        $this->conn = mysqli_connect($this->data['host'],$this->data['user'],$this->data['password'],$this->data['baza']);
         if(!$this->conn){
          die("Error: ". mysqli_connect_error());
         }
