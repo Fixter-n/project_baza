@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 23, 2026 at 01:31 PM
+-- Generation Time: May 23, 2026 at 07:51 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -44,6 +44,20 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `genUserList` ()   BEGIN
 SELECT * FROM kursanci ORDER BY nazwisko;
 END$$
 
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getRecordList` ()   BEGIN
+SELECT zapisy.id, kursanci.numer, kursanci.imie, kursanci.nazwisko, szkolenia.nazwa
+       FROM zapisy
+       JOIN kursanci ON zapisy.kursant_id = kursanci.id
+       JOIN szkolenia ON zapisy.szkolenie_id = szkolenia.id
+       ORDER BY kursanci.numer;
+END$$
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getTrainingList` ()   BEGIN
+SELECT szkolenia.nazwa, szkolenia.cena, trenerzy.imie, trenerzy.nazwisko
+       FROM szkolenia
+       JOIN trenerzy ON szkolenia.trener_id = trenerzy.id;
+END$$
+
 CREATE DEFINER=`root`@`localhost` PROCEDURE `updateUser` (IN `p_id` INT, IN `p_imie` VARCHAR(40), IN `p_nazwisko` VARCHAR(40), IN `p_email` VARCHAR(100))   BEGIN 
 UPDATE kursanci SET imie = p_imie, nazwisko = p_nazwisko, email = p_email WHERE id = p_id;
 END$$
@@ -69,8 +83,16 @@ CREATE TABLE `kursanci` (
 --
 
 INSERT INTO `kursanci` (`id`, `numer`, `imie`, `nazwisko`, `email`) VALUES
-(230, 1, 'Anna', 'Kowalska', 'anna@gmail.com'),
-(233, 2, 'Maks', 'Marchenko', 'maksymm4564@gmail.com');
+(254, 9, 'Mateusz', 'Wójcik', 'mateusz.wojcik@gmail.com'),
+(256, 2, 'Julia', 'Kamińska', 'julia.kaminska@gmail.com'),
+(258, 1, 'Jakub', 'Dąbrowski', 'jakub.dabrowski@gmail.com'),
+(260, 8, 'Michał', 'Nowicki', 'michal.nowicki@gmail.com'),
+(261, 7, 'Michał', 'Nowicki', 'm.nowicki2@gmail.com'),
+(262, 3, 'Karol', 'Krawczyk', 'karol.krawczyk@gmail.com'),
+(263, 10, 'Amelia', 'Zawadzka', 'amelia.zawadzka@gmail.com'),
+(264, 5, 'Damian', 'Lis', 'damian.lis@gmail.com'),
+(265, 4, 'Weronika', 'Król', 'weronika.krol@gmail.com'),
+(269, 6, 'Maks', 'Marchenko', 'maks@gmail.com');
 
 -- --------------------------------------------------------
 
@@ -92,7 +114,11 @@ CREATE TABLE `szkolenia` (
 INSERT INTO `szkolenia` (`id`, `nazwa`, `cena`, `trener_id`) VALUES
 (1, 'Java podstawy', 1000.00, 1),
 (2, 'SQL kurs', 800.00, 1),
-(3, 'Excel zaawansowany', 900.00, 2);
+(3, 'Excel zaawansowany', 900.00, 2),
+(5, 'PHP i MySQL', 950.00, 2),
+(6, 'Frontend Web Development', 1400.00, 3),
+(7, 'Docker i Konteneryzacja', 1800.00, 4),
+(8, 'Spring Boot i REST API', 2200.00, 5);
 
 -- --------------------------------------------------------
 
@@ -112,7 +138,12 @@ CREATE TABLE `trenerzy` (
 
 INSERT INTO `trenerzy` (`id`, `imie`, `nazwisko`) VALUES
 (1, 'Adam', 'Nowak'),
-(2, 'Ewa', 'Kowalczyk');
+(2, 'Ewa', 'Kowalczyk'),
+(3, 'Jan', 'Kowalski'),
+(4, 'Anna', 'Nowak'),
+(5, 'Michał', 'Wiśniewski'),
+(6, 'Karolina', 'Zielińska'),
+(7, 'Tomasz', 'Kaczmarek');
 
 -- --------------------------------------------------------
 
@@ -131,8 +162,14 @@ CREATE TABLE `zapisy` (
 --
 
 INSERT INTO `zapisy` (`id`, `kursant_id`, `szkolenie_id`) VALUES
-(26, 230, 3),
-(27, 233, 1);
+(91, 256, 3),
+(94, 264, 5),
+(95, 263, 1),
+(96, 258, 3),
+(97, 261, 7),
+(99, 260, 3),
+(102, 258, 7),
+(104, 269, 8);
 
 --
 -- Indexes for dumped tables
@@ -173,25 +210,25 @@ ALTER TABLE `zapisy`
 -- AUTO_INCREMENT for table `kursanci`
 --
 ALTER TABLE `kursanci`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=234;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=271;
 
 --
 -- AUTO_INCREMENT for table `szkolenia`
 --
 ALTER TABLE `szkolenia`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `trenerzy`
 --
 ALTER TABLE `trenerzy`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `zapisy`
 --
 ALTER TABLE `zapisy`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=106;
 
 --
 -- Constraints for dumped tables
