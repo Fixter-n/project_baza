@@ -15,11 +15,13 @@
         }
 
 
-        public function checkUserRecord(){
+        public function checkUserRecords(){
             $this->checkFail = false;
             $this->emailsFail = false;
+            $this->deleteUser();
+            $this->acceptEdit();
+            $this->deleteRecord();
 
-            
 
             if(isset($_POST['dodaj'])){
                 $name = mysqli_real_escape_string($this->conn, $_POST['imie']);
@@ -79,10 +81,11 @@
                 exit();
             }
         }
-        public function deleteRecord($deleteRecordId)
+        public function deleteRecord()
         {
-            if(isset($_POST["delete$deleteRecordId"])){
-                mysqli_query($this->conn, "DELETE FROM zapisy WHERE id=$deleteRecordId");
+            if(isset($_POST["deleteRecord"])){
+                $toDelete = $_POST['deleteRecord'];
+                mysqli_query($this->conn, "DELETE FROM zapisy WHERE id=$toDelete");
                 header("Location: index.php");
                 exit();
             }
@@ -104,9 +107,8 @@
             <td>". htmlspecialchars($email) . "</td>
             </tr>". $this->editUser($id, "edit$id", $name, $sname, $email). "</form>";
             mysqli_query($this->conn, "UPDATE kursanci SET numer = $userNumber WHERE id=$id");
-            $this->deleteUser();
-            $this->acceptEdit();
             }
+
         }
         public function genTrainingList($result)
         {
@@ -123,12 +125,12 @@
 
             while($row = mysqli_fetch_array($result)){
                 $deleteRecordId = $row['id'];
-
-                echo "<form method='post'><tr><td><p><button name='delete$deleteRecordId' value='$deleteRecordId'>Usuń</button></p></td>
+                echo "<form method='post'><tr><td><p><button name='deleteRecord' value='$deleteRecordId'>Usuń</button></p></td>
                 <td>(".$row['numer'].") ".htmlspecialchars($row['imie']) ." ". htmlspecialchars($row['nazwisko']) ."</td>
                 <td>". htmlspecialchars($row['nazwa']) ."</td>
                 </tr></form>";
-                $this->deleteRecord($deleteRecordId);
+
+
 
             }
 

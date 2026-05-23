@@ -10,7 +10,7 @@ $pageService = new PageService();
 $conn = $dbService->conn;
 
 
-$userService->checkUserRecord();
+$userService->checkUserRecords();
 $userService->addUserRecord();
 ?>
 <!DOCTYPE html>
@@ -102,9 +102,9 @@ $userService->addUserRecord();
 <form method="post">
 <select name="kursant">
 <?php
-           $result = mysqli_query($conn, "SELECT * FROM kursanci ORDER BY nazwisko");
+           $result = mysqli_query($conn, "SELECT * FROM kursanci ORDER BY numer");
            while($row = mysqli_fetch_array($result)){
-               echo "<option value='". $row['id'] ."'>". htmlspecialchars($row['imie']) ." ". htmlspecialchars($row['nazwisko']) ."</option>";
+               echo "<option value='". $row['id'] ."'>(".$row['numer'].") ". htmlspecialchars($row['imie']) ." ". htmlspecialchars($row['nazwisko']) ."</option>";
            }
            ?>
 </select>
@@ -132,7 +132,7 @@ $userService->addUserRecord();
        FROM zapisy
        JOIN kursanci ON zapisy.kursant_id = kursanci.id
        JOIN szkolenia ON zapisy.szkolenie_id = szkolenia.id
-       ORDER BY kursanci.nazwisko");
+       ORDER BY kursanci.numer");
        $userService->genRecordList($result);
        ?>
 </table>
