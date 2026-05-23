@@ -93,7 +93,7 @@
             }
         }
 
-        public function deleteUser(){
+        private function deleteUser(){
             if(isset($_POST["deleteUser"])){
                 $toEdit = $_POST['toEdit'];
                 mysqli_query($this->conn, "CALL deleteUser($toEdit)");
@@ -101,7 +101,7 @@
                 exit();
             }
         }
-        public function deleteRecord()
+        private function deleteRecord()
         {
             if(isset($_POST["deleteRecord"])){
                 $toDelete = $_POST['deleteRecord'];
@@ -133,7 +133,6 @@
         public function genTrainingList()
         {
             $result = mysqli_query($this->conn, "CALL getTrainingList()");
-            mysqli_next_result($this->conn);
             while($row = mysqli_fetch_array($result)){
                 echo "<tr>
                 <td>". htmlspecialchars($row['nazwa']) ."</td>
@@ -141,6 +140,7 @@
                 <td>". htmlspecialchars($row['imie']) ." ". htmlspecialchars($row['nazwisko']) ."</td>
                 </tr>";
             }
+            mysqli_next_result($this->conn);
         }
         public function genRecordList()
         {
@@ -151,14 +151,12 @@
                 <td>(".$row['numer'].") ".htmlspecialchars($row['imie']) ." ". htmlspecialchars($row['nazwisko']) ."</td>
                 <td>". htmlspecialchars($row['nazwa']) ."</td>
                 </tr></form>";
-
-
-
+                mysqli_next_result($this->conn);
             }
 
         }
 
-        public function acceptEdit(){
+        private function acceptEdit(){
             if(isset($_POST['acceptEdit'])){
                 $toEdit = $_POST['toEdit'];
                 $name = mysqli_real_escape_string($this->conn, $_POST['eImie']);
